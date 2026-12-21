@@ -1,0 +1,19 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Compile
+        run: python -m py_compile src/partial_cod_settler/*.py tests/*.py
+      - name: Test
+        run: PYTHONPATH=src python -m unittest discover -s tests -v
+      - name: Demo smoke test
+        run: PYTHONPATH=src python -m partial_cod_settler demo --format json > /dev/null
