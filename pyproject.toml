@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "partial-cod-settler"
+version = "0.1.0"
+description = "Settle partial COD deliveries for Bangladesh F-commerce: door cash due, advance/refund, restock vs damaged, seller net, EN/BN drafts."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Abu Samet Ibna Haque" }]
+requires-python = ">=3.9"
+keywords = ["bangladesh","f-commerce","cod","partial-delivery","courier","ecommerce"]
+
+[project.scripts]
+partial-cod-settler = "partial_cod_settler.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
